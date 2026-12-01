@@ -134,6 +134,18 @@ namespace MohawkGame2D
             Draw.SetFillColor("#F2C968");
             Draw.Circle(path[path.Length - 1], 24);
 
+            // Preview the targeting radius before the player spends coins.
+            Vector2 cursor = Input.GetMousePosition();
+            for (int i = 0; i < towers.Length; i++)
+            {
+                Tower tower = towers[i];
+                if (Vector2.Distance(cursor, tower.Position) <= Tower.PadRadius)
+                {
+                    Draw.SetFillColor(98, 198, 255, 35);
+                    Draw.Circle(tower.Position, Tower.Range);
+                }
+            }
+
             for (int i = 0; i < towers.Length; i++)
             {
                 Tower tower = towers[i];
